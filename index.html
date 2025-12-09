@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add & Remove Rows</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body style=" font-family: Arial, sans-serif;display: flex; flex-direction: column; align-items: center; margin-top: 50px;background-color: aqua;gap: 20px
+;">
+    
+    <h3>Student Marks Table</h3>
+    
+    <button onclick="addRow()" style="padding: 10px; border-radius: 10px;background-color: black; color: white;">Add</button>
+    <button onclick="removeRow()" style="padding: 10px; border-radius: 10px;background-color: black; color: white;">Remove</button>
+
+<table id="dataTable">
+  <tr>
+    <th>Name</th>
+    <th>Marks</th>
+  </tr>
+</table>
+
+<br>
+
+<script>
+  // Array of names and marks
+  const students = [
+    { name: "John", marks: 85 },
+    { name: "Sarah", marks: 92 },
+    { name: "Mike", marks: 78 },
+    { name: "Emma", marks: 88 }
+  ];
+
+  let index = 0; // Tracks next item to add
+
+  function addRow() {
+    if (index >= students.length) {
+      alert("All students already added!");
+      return;
+    }
+
+    const table = document.getElementById("dataTable");
+    const row = table.insertRow(-1);
+
+    const cell1 = row.insertCell(0);
+    const cell2 = row.insertCell(1);
+
+    cell1.innerHTML = students[index].name;
+    cell2.innerHTML = students[index].marks;
+
+    index++;
+  }
+
+  function removeRow() {
+    const table = document.getElementById("dataTable");
+
+    if (table.rows.length > 1) {  
+      table.deleteRow(-1);
+      index--;
+    } else {
+      alert("No rows to remove!");
+    }
+  }
+</script>
+
+</body>
+</html>

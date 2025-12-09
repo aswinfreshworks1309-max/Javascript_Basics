@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>validation</title>
+</head>
+<body>
+    <h1>username and password</h1>
+    <input type="text" placeholder="Username">
+    <p class="username"></p>
+    <input type="text" placeholder="Password">
+    <p class="password"></p>
+    <button>submit</button>
+
+
+    <script>
+        const button = document.querySelector("button");
+        const usernamePara = document.querySelector(".username");
+        const passwordPara = document.querySelector(".password");
+        button.addEventListener("click",()=>{
+            const inputs = document.querySelectorAll("input");
+            const username = inputs[0].value;
+            const password = inputs[1].value;
+            
+            if (username === "" || password === "") {
+                usernamePara.textContent = "Username cannot be empty";
+                passwordPara.textContent = "Password cannot be empty";
+               
+                 
+            }
+
+            if(username.length<5){
+                alert("username must be at least 5 characters long");
+                return;
+            }
+
+            if(password.length<8){
+                alert("password must be at least 8 characters long");
+                return;
+            }
+
+            alert("Validation successful!");
+        });
+    </script>
+    
+
+</body>
+</html>
